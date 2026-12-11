@@ -78,6 +78,7 @@ Service::Service(SDK::Kernel &kernel)
         , mSensorFusion(SDK::Sensor::Type::FUSION_RAW, 1000.0f / skFusionSampleRateHz, 100)
         , mSensorRunningCadence(SDK::Sensor::Type::RUNNING_CADENCE, skSamplePeriod, skSampleLatency)
         , mSensorGrade(SDK::Sensor::Type::GRADE, skSamplePeriod, skSampleLatency)
+        , mStrollerConfig(kernel)
         , mTimeTracker(kernel.sys)
         , mAltitudeFilter(0.8f)
         , mAltitudeCounter()
@@ -119,6 +120,9 @@ void Service::run()
     if (!mSettingsSerializer.load(mSettings)) {
         LOG_WARNING("Failed to load settings\n");
     }
+    // The weights, from the phone. Here, on the service thread, not in the
+    // constructor: see StrollerConfig.
+    mStrollerConfig.load(mSettings.stroller);
 
     // Get summary
     if (!mActivitySummarySerializer.load(mSummary)) {
@@ -540,6 +544,11 @@ void Service::handleEvent(const CustomMessage::SettingsSave& event)
     bool updCaps = mSettings.phoneNotifEn != event.settings.phoneNotifEn;
     mSettings = event.settings;
     mSettingsSerializer.save(event.settings);
+    // Only the weights that changed are written back to the phone's file.
+    // The unit is the phone's to choose: the watch edits the numbers only.
+    if (!mStrollerConfig.save(mSettings.stroller)) {
+        LOG_WARNING("Failed to save the stroller weights\n");
+    }
 
     if (updCaps) {
         setCapabilities();
@@ -798,6 +807,7 @@ void Service::sendInitialInfoToGui()
         if (msg.send(100) && msg.ok()) {
             mIsImperial = msg->imperialUnits;
             mTimeFormat12h = msg->timeFormat;
+            mRunnerKg = msg->weightKg;
 
             if (msg->heartRateCount > CustomMessage::kHrThresholdsCount) {
                 msg->heartRateCount = CustomMessage::kHrThresholdsCount;
@@ -823,6 +833,11 @@ void Service::sendInitialInfoToGui()
     }
 
     std::memcpy(mHrThresholds, hrThresholds, sizeof(mHrThresholds));
+    // Pick up weights changed on the phone since the app started; a run that
+    // is going keeps the ones it started with.
+    if (mTrackState == Track::State::INACTIVE) {
+        mStrollerConfig.load(mSettings.stroller);
+    }
     SDK::send_msg<CustomMessage::SettingsUpd>(mKernel, mSettings, mIsImperial, mTimeFormat12h, hrThresholds, CustomMessage::kHrThresholdsCount);
     SDK::send_msg<CustomMessage::Summary>(mKernel, &mSummary);
     SDK::send_msg<CustomMessage::Battery>(mKernel, static_cast<uint8_t>(mBatterySoc.get()));
@@ -845,6 +860,10 @@ void Service::startTrack(std::time_t utc)
     mHrExternalBpm = 0;
     mAltitudeFilter.reset();
     mAltitudeCounter.reset();
+    mGradeEstimator.reset();
+    mSoloDistance    = 0.0f;
+    mLapSoloDistance = 0.0f;
+    mLastDistance    = 0.0f;
     mBatterySoc.reset(skBatteryLogPeriodMs);
     mBatteryVoltage.reset(skBatteryLogPeriodMs);
     mGps.reset();
@@ -941,6 +960,38 @@ void Service::startTrack(std::time_t utc)
     SDK::send_msg<CustomMessage::TrackStateUpd>(mKernel, mTrackState);
 }
 
+void Service::processStroller(float minSpeed)
+{
+    // The slope: the watch's own when it has one, else fitted to the
+    // barometric altitude over the last stretch of distance.
+    if (mAltitudeCounter.isValid()) {
+        mGradeEstimator.add(mTrackData.distance, mAltitudeCounter.getCurrent());
+    }
+    const float grade = mGradeData.gradeValid ? mGradeData.gradePct / 100.0f
+                                              : mGradeEstimator.grade();
+
+    Stroller::Load load;
+    load.runnerKg = mRunnerKg;
+    load.pushedKg = mSettings.stroller.pushedKg();
+    load.surface  = static_cast<Stroller::Surface>(mSettings.stroller.surface);
+
+    const float factor = Stroller::effortFactor(grade, load);
+
+    // The distance run since the last tick, at what it is worth on your own:
+    // the averages come from the totals, as the plain ones do.
+    const float step = mTrackData.distance - mLastDistance;
+    mLastDistance = mTrackData.distance;
+    if (step > 0.0f) {
+        mSoloDistance    += step * factor;
+        mLapSoloDistance += step * factor;
+    }
+
+    mTrackData.grade       = grade;
+    mTrackData.soloPace    = Stroller::soloPace(mTrackData.speed, grade, load, minSpeed);
+    mTrackData.avgSoloPace = getPace(speedFromTotals(mSoloDistance, mTrackData.totalTime), minSpeed);
+    mTrackData.lapSoloPace = getPace(speedFromTotals(mLapSoloDistance, mTrackData.lapTime), minSpeed);
+}
+
 void Service::processTrack()
 {
     LOG_DEBUG("Time: %u / %u\n", static_cast<uint32_t>(mTimeCounter.getValueActive()), static_cast<uint32_t>(mTimeCounter.getValueTotal()));
@@ -1023,6 +1074,9 @@ void Service::processTrack()
 
     // Altitude, m
     mTrackData.elevation = mAltitudeCounter.getCurrent();
+
+    // Stroller
+    processStroller(kMinSpeed);
 
     // Intervals state machine - only while actively running (not paused)
     if (mIntervalsMode && mTrackState == Track::State::ACTIVE) {
@@ -1207,6 +1261,7 @@ void Service::saveLap(const LapEnd& end, float autoLapDistanceM)
     mSpeedCounter.resetLap();
     mHrCounter.resetLap();
     mAltitudeCounter.resetLap();
+    mLapSoloDistance = 0.0f;
 
     // Clear track data
     mTrackData.lapTime = 0;

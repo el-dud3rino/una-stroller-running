@@ -1,0 +1,59 @@
+{
+  "manifest_version": 1,
+  "type": [
+    "activity"
+  ],
+  "name": "Stroller Run",
+  "icon": "Resources/icon_60x60.png",
+  "binary": "Stroller_0.1.0.uapp",
+  "appVersion": "0.1.0",
+  "minKernelVersion": "1.4.0",
+  "requiredHardware": [
+    "GPS"
+  ],
+  "description": "Running with a stroller: shows the pace you would run on your own, on the flat, for the same effort, big, with your actual pace, heart rate and distance. Counts the hill, the surface and the weight you push.",
+  "id": "75EDE03F42CCCEB0",
+  "configFile": "app_config.json",
+  "configFields": [
+    {
+      "id": "weightsInPounds",
+      "type": "bool",
+      "label": "Weights in pounds",
+      "description": "On: the weights below are in pounds. Off: in kilograms.",
+      "default": true
+    },
+    {
+      "id": "strollerWeight",
+      "type": "int",
+      "label": "Stroller weight",
+      "description": "The empty stroller, in pounds or kilograms (see above). A jogging stroller is usually 20 to 35 lb (9 to 16 kg).",
+      "default": 25,
+      "min": 0,
+      "max": 150,
+      "unit": "lb/kg",
+      "validationMessage": "A whole number from 0 to 150."
+    },
+    {
+      "id": "childWeight",
+      "type": "int",
+      "label": "Child weight",
+      "description": "Every child riding, added together, in pounds or kilograms. Change it on the watch as they grow.",
+      "default": 25,
+      "min": 0,
+      "max": 150,
+      "unit": "lb/kg",
+      "validationMessage": "A whole number from 0 to 150."
+    },
+    {
+      "id": "extraWeight",
+      "type": "int",
+      "label": "Extra load",
+      "description": "Bags, water, a dog's lead: anything else you push, in pounds or kilograms. 0 if nothing.",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "lb/kg",
+      "validationMessage": "A whole number from 0 to 100."
+    }
+  ]
+}

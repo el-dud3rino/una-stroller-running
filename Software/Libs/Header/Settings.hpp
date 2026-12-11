@@ -14,6 +14,8 @@
 
 #include <cstdint>
 
+#include "StrollerSetup.hpp"
+
 /**
  * @brief Application settings persisted to storage.
  */
@@ -124,6 +126,10 @@ struct Settings {
     Intervals intervals {};  ///< Interval training settings.
 
     RunAlerts runAlerts {};  ///< Run/Walk, pace and heart-rate alerts.
+
+    /// The stroller. Only `enabled` and `surface` are kept in settings.json;
+    /// the weights come from the phone's configuration (StrollerConfig).
+    Stroller::Setup stroller {};
 
 };
 

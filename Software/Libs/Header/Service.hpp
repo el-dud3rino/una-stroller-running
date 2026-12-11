@@ -32,6 +32,9 @@
 #include "Commands.hpp"
 #include "RunAlerts.hpp"
 #include "WristTiltDetector.hpp"
+#include "GradeEstimator.hpp"
+#include "StrollerConfig.hpp"
+#include "StrollerModel.hpp"
 
 class Service : public WristTiltDetector::IListener
 {
@@ -97,6 +100,18 @@ private:
     ActivitySummarySerializer mActivitySummarySerializer;
     ActivityWriter            mActivityWriter;
     SDK::TrackMapBuilder      mTrackMapBuilder;
+
+    // -- Stroller -------------------------------------------------------------
+
+    StrollerConfig           mStrollerConfig;       ///< The weights, in the phone's app_config.json
+    Stroller::GradeEstimator mGradeEstimator;       ///< Grade from altitude, when the watch has none
+    float                    mRunnerKg = 0.0f;      ///< From the user profile; 0 if not set
+    float                    mSoloDistance    = 0.0f; ///< Distance worth on your own on the flat, m
+    float                    mLapSoloDistance = 0.0f;
+    float                    mLastDistance    = 0.0f; ///< mTrackData.distance at the last tick
+
+    /// The solo pace and grade into mTrackData, once a tick.
+    void processStroller(float minSpeed);
 
     // -- Sensors --------------------------------------------------------------
 

@@ -132,6 +132,13 @@ struct Data {
     // Elevation, m (current altitude from barometer)
     float elevation    = 0.0f;
 
+    // Stroller: the pace you would run on your own, on the flat, for the same
+    // effort (StrollerModel), s/m. 0: standing, or no data yet.
+    float soloPace     = 0.0f;  ///< Live, from the live speed
+    float avgSoloPace  = 0.0f;  ///< The run's, from the solo-equivalent distance
+    float lapSoloPace  = 0.0f;  ///< This lap's
+    float grade        = 0.0f;  ///< The slope the solo pace was worked out on, fraction
+
     bool intervalsMode = false; ///< true when the track was started in intervals mode
     bool workoutMode   = false; ///< true while a structured workout runs; WORKOUT_DATA carries its face
 

@@ -160,6 +160,12 @@ bool SettingsSerializer::save(const Settings &settings)
     writer.add("back_in_tap",        settings.runAlerts.backInTap);
     writer.endMap();
 
+    // The weights are not here: they live in the phone's app_config.json.
+    writer.startMap("stroller");
+    writer.add("enabled", settings.stroller.enabled);
+    writer.add("surface", settings.stroller.surface);
+    writer.endMap();
+
     writer.endMap();
 
     file->flush();
@@ -260,6 +266,12 @@ bool SettingsSerializer::load(Settings &settings)
     }
 
     loadRunAlerts(reader, settings.runAlerts);
+
+    uint64_t surface = settings.stroller.surface;
+    reader.get("stroller.enabled", settings.stroller.enabled);
+    reader.get("stroller.surface", surface);
+    settings.stroller.surface = surface < Stroller::Setup::kSurfaceCount
+                              ? static_cast<uint8_t>(surface) : 0;
 
     delete[] buffer;
 
