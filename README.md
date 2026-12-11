@@ -18,7 +18,7 @@ The first face of every run:
         ( MI 3 )
           8:53          the pace you would run on your own, on the flat
           solo
-    9:30 with stroller  the pace you are actually running
+    9:30 w/ stroller    the pace you are actually running
     2.49 mi  24:30      distance and time
     152 bpm  +4%        heart rate, and the grade the solo pace is worked out on
 ```

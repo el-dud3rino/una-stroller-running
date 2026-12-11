@@ -28,7 +28,7 @@ constexpr int16_t kSoloCaptionY = 133;
 constexpr int16_t kPaceY        = 157;
 constexpr int16_t kDistanceY    = 182;
 constexpr int16_t kHrY          = 203;
-constexpr int16_t kPaceGap      = 6;   ///< Between "5:45" and "with stroller"
+constexpr int16_t kPaceGap      = 6;   ///< Between "5:45" and "w/ stroller"
 
 constexpr float kPi = 3.14159265f;
 
@@ -116,7 +116,7 @@ StrollerFace::StrollerFace()
     mSoloCaption.setAnchor(120, kSoloCaptionY);
     add(mSoloCaption);
 
-    mPace.init(T_TMP_SEMIBOLD_30_L, SDK::GUI::Color::GRAY);
+    mPace.init(T_TMP_SEMIBOLD_25_L, SDK::GUI::Color::GRAY);
     mPaceCaption.init(T_TMP_REGULAR_18_L, SDK::GUI::Color::GRAY);
     add(mPace);
     add(mPaceCaption);
@@ -186,16 +186,16 @@ void StrollerFace::set(float soloPace, float pace, float grade, float hr, float 
     mSolo.setText(text);
     mSoloCaption.setText(strollerOn ? "solo" : "hill adj.");
 
-    // "5:45 with stroller", centred as one line.
+    // "5:45 w/ stroller", centred as one line. Short: "12:45" is wide.
     formatPace(text, sizeof(text), pace);
     mPace.setText(text);
-    mPaceCaption.setText(strollerOn ? "with stroller" : "actual");
+    mPaceCaption.setText(strollerOn ? "w/ stroller" : "actual");
     const int16_t w1   = mPace.getWidth();
     const int16_t w2   = mPaceCaption.getWidth();
     const int16_t left = static_cast<int16_t>(120 - (w1 + kPaceGap + w2) / 2);
     mPace.setAnchor(static_cast<int16_t>(left + w1 / 2), kPaceY);
     // A smaller font sits a little low beside a larger one: nudge it level.
-    mPaceCaption.setAnchor(static_cast<int16_t>(left + w1 + kPaceGap + w2 / 2), kPaceY + 2);
+    mPaceCaption.setAnchor(static_cast<int16_t>(left + w1 + kPaceGap + w2 / 2), kPaceY + 1);
 
     // "2.49 km  14:30"
     int n = formatDistance(text, sizeof(text), dist);

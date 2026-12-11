@@ -17,7 +17,7 @@
  *       (  KM 3  )
  *         5:30              the pace you would run on your own, on the flat,
  *         solo              for the same effort: big, to train by
- *    5:45 with stroller     the pace you are running
+ *    5:45 w/ stroller       the pace you are running
  *    2.49 km  14:30         distance and time
  *    151 bpm  flat          heart rate and the grade the solo pace is for
  *
