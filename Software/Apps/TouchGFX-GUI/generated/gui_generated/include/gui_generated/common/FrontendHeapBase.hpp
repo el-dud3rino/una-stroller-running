@@ -38,6 +38,10 @@
 #include <gui/menurunalertpicker_screen/MenuRunAlertPickerPresenter.hpp>
 #include <gui/menurunhrlist_screen/MenuRunHrListView.hpp>
 #include <gui/menurunhrlist_screen/MenuRunHrListPresenter.hpp>
+#include <gui/menustroller_screen/MenuStrollerView.hpp>
+#include <gui/menustroller_screen/MenuStrollerPresenter.hpp>
+#include <gui/menustrollerweight_screen/MenuStrollerWeightView.hpp>
+#include <gui/menustrollerweight_screen/MenuStrollerWeightPresenter.hpp>
 #include <gui/menurunalertsaved_screen/MenuRunAlertSavedView.hpp>
 #include <gui/menurunalertsaved_screen/MenuRunAlertSavedPresenter.hpp>
 #include <gui/menuintervals_screen/MenuIntervalsView.hpp>
@@ -125,6 +129,8 @@ public:
             touchgfx::meta::TypeList< MenuRunPaceLimitView,
             touchgfx::meta::TypeList< MenuRunAlertPickerView,
             touchgfx::meta::TypeList< MenuRunHrListView,
+            touchgfx::meta::TypeList< MenuStrollerView,
+            touchgfx::meta::TypeList< MenuStrollerWeightView,
             touchgfx::meta::TypeList< MenuRunAlertSavedView,
             touchgfx::meta::TypeList< MenuIntervalsView,
             touchgfx::meta::TypeList< MenuIntervalsRepeatsView,
@@ -151,7 +157,7 @@ public:
             touchgfx::meta::TypeList< WorkoutMenuView,
             touchgfx::meta::TypeList< WorkoutDetailsView,
             touchgfx::meta::TypeList< TrackWorkoutStepView,
-            touchgfx::meta::Nil > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >
+            touchgfx::meta::Nil > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >
             > GeneratedViewTypes;
 
     /**
@@ -176,6 +182,8 @@ public:
             touchgfx::meta::TypeList< MenuRunPaceLimitPresenter,
             touchgfx::meta::TypeList< MenuRunAlertPickerPresenter,
             touchgfx::meta::TypeList< MenuRunHrListPresenter,
+            touchgfx::meta::TypeList< MenuStrollerPresenter,
+            touchgfx::meta::TypeList< MenuStrollerWeightPresenter,
             touchgfx::meta::TypeList< MenuRunAlertSavedPresenter,
             touchgfx::meta::TypeList< MenuIntervalsPresenter,
             touchgfx::meta::TypeList< MenuIntervalsRepeatsPresenter,
@@ -202,7 +210,7 @@ public:
             touchgfx::meta::TypeList< WorkoutMenuPresenter,
             touchgfx::meta::TypeList< WorkoutDetailsPresenter,
             touchgfx::meta::TypeList< TrackWorkoutStepPresenter,
-            touchgfx::meta::Nil > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >
+            touchgfx::meta::Nil > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >
             > GeneratedPresenterTypes;
 
     /**

@@ -59,6 +59,10 @@ void MenuSettingsView::updateItem(MainMenuItem& item, int16_t index)
     MenuItemConfig cfg;
 
     switch (index) {
+    case Menu::ID_STROLLER:
+        cfg.style   = MenuItemConfig::SIMPLE;
+        cfg.msgChar = "Stroller";
+        break;
     case Menu::ID_ALERTS:
         cfg.style = MenuItemConfig::SIMPLE;
         cfg.msgId = T_TEXT_LAP_ALERTS;
@@ -86,6 +90,10 @@ void MenuSettingsView::updateCenterItem(MainMenuCenterItem& item, int16_t index)
     MenuItemConfig cfg;
 
     switch (index) {
+    case Menu::ID_STROLLER:
+        cfg.style   = MenuItemConfig::SIMPLE;
+        cfg.msgChar = "Stroller";
+        break;
     case Menu::ID_ALERTS:
         cfg.style = MenuItemConfig::SIMPLE;
         cfg.msgId = T_TEXT_LAP_ALERTS;
@@ -121,6 +129,9 @@ void MenuSettingsView::handleKeyEvent(uint8_t key)
         uint32_t id = menuLayout.getSelectedItem();
 
         switch (id) {
+        case Menu::ID_STROLLER:
+            application().gotoMenuStrollerScreenNoTransition();
+            break;
         case Menu::ID_ALERTS:
             application().gotoMenuAlertsScreenNoTransition();
             break;

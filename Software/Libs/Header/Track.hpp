@@ -138,6 +138,7 @@ struct Data {
     float avgSoloPace  = 0.0f;  ///< The run's, from the solo-equivalent distance
     float lapSoloPace  = 0.0f;  ///< This lap's
     float grade        = 0.0f;  ///< The slope the solo pace was worked out on, fraction
+    bool  strollerOn   = true;  ///< Off: the solo pace is the hill's alone (GAP)
 
     bool intervalsMode = false; ///< true when the track was started in intervals mode
     bool workoutMode   = false; ///< true while a structured workout runs; WORKOUT_DATA carries its face

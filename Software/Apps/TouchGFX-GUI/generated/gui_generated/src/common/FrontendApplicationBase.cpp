@@ -35,6 +35,10 @@
 #include <gui/menurunalertpicker_screen/MenuRunAlertPickerPresenter.hpp>
 #include <gui/menurunhrlist_screen/MenuRunHrListView.hpp>
 #include <gui/menurunhrlist_screen/MenuRunHrListPresenter.hpp>
+#include <gui/menustroller_screen/MenuStrollerView.hpp>
+#include <gui/menustroller_screen/MenuStrollerPresenter.hpp>
+#include <gui/menustrollerweight_screen/MenuStrollerWeightView.hpp>
+#include <gui/menustrollerweight_screen/MenuStrollerWeightPresenter.hpp>
 #include <gui/menurunalertsaved_screen/MenuRunAlertSavedView.hpp>
 #include <gui/menurunalertsaved_screen/MenuRunAlertSavedPresenter.hpp>
 #include <gui/menuintervals_screen/MenuIntervalsView.hpp>
@@ -272,6 +276,32 @@ void FrontendApplicationBase::gotoMenuRunHrListScreenNoTransition()
 void FrontendApplicationBase::gotoMenuRunHrListScreenNoTransitionImpl()
 {
     touchgfx::makeTransition<MenuRunHrListView, MenuRunHrListPresenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+}
+
+// MenuStroller
+
+void FrontendApplicationBase::gotoMenuStrollerScreenNoTransition()
+{
+    transitionCallback = touchgfx::Callback<FrontendApplicationBase>(this, &FrontendApplicationBase::gotoMenuStrollerScreenNoTransitionImpl);
+    pendingScreenTransitionCallback = &transitionCallback;
+}
+
+void FrontendApplicationBase::gotoMenuStrollerScreenNoTransitionImpl()
+{
+    touchgfx::makeTransition<MenuStrollerView, MenuStrollerPresenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+}
+
+// MenuStrollerWeight
+
+void FrontendApplicationBase::gotoMenuStrollerWeightScreenNoTransition()
+{
+    transitionCallback = touchgfx::Callback<FrontendApplicationBase>(this, &FrontendApplicationBase::gotoMenuStrollerWeightScreenNoTransitionImpl);
+    pendingScreenTransitionCallback = &transitionCallback;
+}
+
+void FrontendApplicationBase::gotoMenuStrollerWeightScreenNoTransitionImpl()
+{
+    touchgfx::makeTransition<MenuStrollerWeightView, MenuStrollerWeightPresenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
 }
 
 // MenuRunAlertSaved

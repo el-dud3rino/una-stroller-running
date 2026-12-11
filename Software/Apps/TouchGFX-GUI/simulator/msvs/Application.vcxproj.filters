@@ -802,6 +802,30 @@
     <Filter Include="Source Files\generated\gui_generated\trackrunalert_screen">
       <UniqueIdentifier>14CF23A6-65A6-3EE2-7D78-BC1B8190047D</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\gui\menustrollerweight_screen">
+      <UniqueIdentifier>CC410EA3-DB3F-A3D7-CC6C-E81487330608</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\menustrollerweight_screen">
+      <UniqueIdentifier>12E92754-9B28-FBAD-3D4D-4BAB89760331</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\menustroller_screen">
+      <UniqueIdentifier>A192E01B-EF78-622C-B70B-30368BF55C4F</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\menustroller_screen">
+      <UniqueIdentifier>B62E5C13-0CA2-DABC-4FDC-5E88E64FFFAF</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\menustrollerweight_screen">
+      <UniqueIdentifier>1ED6AF59-3E07-012D-DAA5-4E967B83C42E</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\menustrollerweight_screen">
+      <UniqueIdentifier>D1E73FDF-6AB4-FEBB-412C-54F6CA033D93</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\menustroller_screen">
+      <UniqueIdentifier>3EBA544A-77AD-9624-B1B0-4CA393DB8ACC</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\menustroller_screen">
+      <UniqueIdentifier>9F22B1AE-E5B6-1AB1-7957-25809E6ED5CC</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(SdkPath)\Libs\Source\Fit\FitCrc.cpp">
@@ -1968,6 +1992,9 @@
     <ClCompile Include="..\..\gui\src\containers\WorkoutFaceStep.cpp">
       <Filter>Source Files\gui\containers</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\gui\src\containers\StrollerFace.cpp">
+      <Filter>Source Files\gui\containers</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\gui\src\containers\WorkoutStepCard.cpp">
       <Filter>Source Files\gui\containers</Filter>
     </ClCompile>
@@ -1978,6 +2005,9 @@
       <Filter>Header Files\gui\containers</Filter>
     </ClInclude>
     <ClInclude Include="..\..\gui\include\gui\containers\WorkoutFaceStep.hpp">
+      <Filter>Header Files\gui\containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\containers\StrollerFace.hpp">
       <Filter>Header Files\gui\containers</Filter>
     </ClInclude>
     <ClInclude Include="..\..\gui\include\gui\containers\WorkoutLabel.hpp">
@@ -2147,6 +2177,48 @@
     </ClInclude>
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\trackrunalert_screen\TrackRunAlertViewBase.hpp">
       <Filter>Header Files\generated\gui_generated\trackrunalert_screen</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\gui\src\menustroller_screen\MenuStrollerPresenter.cpp">
+      <Filter>Source Files\gui\menustroller_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\menustroller_screen\MenuStrollerView.cpp">
+      <Filter>Source Files\gui\menustroller_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\menustroller_screen\MenuStrollerViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\menustroller_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\menustrollerweight_screen\MenuStrollerWeightPresenter.cpp">
+      <Filter>Source Files\gui\menustrollerweight_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\menustrollerweight_screen\MenuStrollerWeightView.cpp">
+      <Filter>Source Files\gui\menustrollerweight_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\menustrollerweight_screen\MenuStrollerWeightViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\menustrollerweight_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\containers\SummaryFaceChart.cpp">
+      <Filter>Source Files\gui\containers</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\gui\include\gui\menustroller_screen\MenuStrollerPresenter.hpp">
+      <Filter>Header Files\gui\menustroller_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\menustroller_screen\MenuStrollerView.hpp">
+      <Filter>Header Files\gui\menustroller_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\menustroller_screen\MenuStrollerViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\menustroller_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\menustrollerweight_screen\MenuStrollerWeightPresenter.hpp">
+      <Filter>Header Files\gui\menustrollerweight_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\menustrollerweight_screen\MenuStrollerWeightView.hpp">
+      <Filter>Header Files\gui\menustrollerweight_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\menustrollerweight_screen\MenuStrollerWeightViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\menustrollerweight_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\containers\SummaryFaceChart.hpp">
+      <Filter>Header Files\gui\containers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

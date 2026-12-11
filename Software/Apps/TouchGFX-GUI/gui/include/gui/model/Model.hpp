@@ -116,6 +116,11 @@ public:
     /// Store @p value in the field being edited (RunAlerts::setField()) and save.
     void saveRunAlert(uint32_t value);
 
+    /// The weight the stroller weight list edits.
+    void setStrollerWeight(Stroller::Weight w) { mStrollerWeight = w; }
+    Stroller::Weight strollerWeight() const { return mStrollerWeight; }
+    void saveStroller(const Stroller::Setup& setup);
+
     // Track
     void setPendingIntervalsMode(bool mode);
     bool isPendingIntervalsMode() const;
@@ -267,6 +272,7 @@ private:
     uint8_t mAccessoryState = 0;   // SDK::Accessory::State (0 = UNAVAILABLE)
 
     RunAlerts::Field       mRunAlertField         = RunAlerts::Field::RunTime;
+    Stroller::Weight       mStrollerWeight        = Stroller::Weight::Stroller;
 
     // Track
     HoldConfirmMode        mHoldConfirmMode       = HoldConfirmMode::Discard;

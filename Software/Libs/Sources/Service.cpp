@@ -67,6 +67,7 @@ Service::Service(SDK::Kernel &kernel)
         , mActivitySummarySerializer(mKernel, "Activity/summary.json")
         , mActivityWriter(mKernel, "Activity")
         , mTrackMapBuilder{}
+        , mStrollerConfig(kernel)
         , mSensorGpsLocation(SDK::Sensor::Type::GPS_LOCATION, skSamplePeriod, skSampleLatency)
         , mSensorGpsSpeed(SDK::Sensor::Type::GPS_SPEED, skSamplePeriod, skSampleLatency)
         , mSensorGpsDistance(SDK::Sensor::Type::GPS_DISTANCE, skSamplePeriod, skSampleLatency)
@@ -78,7 +79,6 @@ Service::Service(SDK::Kernel &kernel)
         , mSensorFusion(SDK::Sensor::Type::FUSION_RAW, 1000.0f / skFusionSampleRateHz, 100)
         , mSensorRunningCadence(SDK::Sensor::Type::RUNNING_CADENCE, skSamplePeriod, skSampleLatency)
         , mSensorGrade(SDK::Sensor::Type::GRADE, skSamplePeriod, skSampleLatency)
-        , mStrollerConfig(kernel)
         , mTimeTracker(kernel.sys)
         , mAltitudeFilter(0.8f)
         , mAltitudeCounter()
@@ -987,6 +987,7 @@ void Service::processStroller(float minSpeed)
     }
 
     mTrackData.grade       = grade;
+    mTrackData.strollerOn  = mSettings.stroller.enabled;
     mTrackData.soloPace    = Stroller::soloPace(mTrackData.speed, grade, load, minSpeed);
     mTrackData.avgSoloPace = getPace(speedFromTotals(mSoloDistance, mTrackData.totalTime), minSpeed);
     mTrackData.lapSoloPace = getPace(speedFromTotals(mLapSoloDistance, mTrackData.lapTime), minSpeed);

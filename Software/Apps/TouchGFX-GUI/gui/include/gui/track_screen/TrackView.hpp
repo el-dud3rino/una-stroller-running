@@ -6,6 +6,7 @@
 #include <gui/containers/WorkoutFaceGauge.hpp>
 #include <gui/containers/WorkoutFaceStep.hpp>
 #include <gui/containers/WorkoutStepCard.hpp>
+#include <gui/containers/StrollerFace.hpp>
 
 class TrackView : public TrackViewBase
 {
@@ -50,6 +51,7 @@ protected:
     WorkoutFaceGauge mWorkoutGauge;
     WorkoutFaceStep  mWorkoutStep;
     WorkoutStepCard  mWorkoutNext;
+    StrollerFace     mStroller;
 
     Mode     mMode          = Mode::Free;
     bool     mHeartRateStep = false;  ///< The current step's target is a heart rate

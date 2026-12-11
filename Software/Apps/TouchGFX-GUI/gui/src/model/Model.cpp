@@ -141,6 +141,13 @@ void Model::saveSettings(const Settings& sett)
     SDK::send_msg<CustomMessage::SettingsSave>(mKernel, mSettings);
 }
 
+void Model::saveStroller(const Stroller::Setup& setup)
+{
+    Settings sett = mSettings;
+    sett.stroller = setup;
+    saveSettings(sett);
+}
+
 void Model::saveRunAlert(uint32_t value)
 {
     Settings sett = mSettings;

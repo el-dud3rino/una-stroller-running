@@ -23,6 +23,8 @@ void TrackView::setupScreen()
     add(mWorkoutGauge);
     add(mWorkoutStep);
     add(mWorkoutNext);
+    add(mStroller);
+    mStroller.setVisible(false);
     mWorkoutGauge.setVisible(false);
     mWorkoutStep.setVisible(false);
     mWorkoutNext.setVisible(false);
@@ -35,16 +37,18 @@ void TrackView::tearDownScreen()
 
 const uint16_t* TrackView::faces(uint16_t& count) const
 {
+    // The stroller face leads every run, after a workout's or the intervals'
+    // own face that says what to do now.
     static const uint16_t kWorkout[] = {
-        FaceId::ID_WORKOUT_GAUGE, FaceId::ID_WORKOUT_STEP, FaceId::ID_WORKOUT_NEXT,
+        FaceId::ID_WORKOUT_GAUGE, FaceId::ID_STROLLER, FaceId::ID_WORKOUT_STEP, FaceId::ID_WORKOUT_NEXT,
         FaceId::ID_TRACK1, FaceId::ID_TRACK2, FaceId::ID_TRACK_PACE, FaceId::ID_TRACK3,
     };
     static const uint16_t kIntervals[] = {
-        FaceId::ID_INTERVALS, FaceId::ID_TRACK1, FaceId::ID_TRACK2, FaceId::ID_TRACK_PACE,
-        FaceId::ID_TRACK3,
+        FaceId::ID_INTERVALS, FaceId::ID_STROLLER, FaceId::ID_TRACK1, FaceId::ID_TRACK2,
+        FaceId::ID_TRACK_PACE, FaceId::ID_TRACK3,
     };
     static const uint16_t kFree[] = {
-        FaceId::ID_TRACK1, FaceId::ID_TRACK2, FaceId::ID_TRACK_PACE, FaceId::ID_TRACK3,
+        FaceId::ID_STROLLER, FaceId::ID_TRACK1, FaceId::ID_TRACK2, FaceId::ID_TRACK_PACE, FaceId::ID_TRACK3,
     };
 
     switch (mMode) {
@@ -102,6 +106,7 @@ void TrackView::setPositionId(uint16_t id)
     mWorkoutGauge.setVisible(id == FaceId::ID_WORKOUT_GAUGE);
     mWorkoutStep.setVisible(id == FaceId::ID_WORKOUT_STEP);
     mWorkoutNext.setVisible(id == FaceId::ID_WORKOUT_NEXT);
+    mStroller.setVisible(id == FaceId::ID_STROLLER);
 
     trackFaceIntervals.invalidate();
     trackFaceTotal.invalidate();
@@ -111,6 +116,7 @@ void TrackView::setPositionId(uint16_t id)
     mWorkoutGauge.invalidate();
     mWorkoutStep.invalidate();
     mWorkoutNext.invalidate();
+    mStroller.invalidate();
 }
 
 uint16_t TrackView::getPositionId()
@@ -143,6 +149,9 @@ void TrackView::setTrackData(const Track::Data& data)
         const float km = metres / 1000.0f;
         return mIsImperial ? SDK::Utils::kmToMiles(km) : km;
     };
+
+    mStroller.set(paceConv(data.soloPace), paceConv(data.pace), data.grade, data.hr,
+                  distConv(data.distance), mIsImperial, data.strollerOn);
 
     trackFaceTotal.setPace(paceConv(data.pace));
     trackFaceTotal.setDistance(distConv(data.distance), mIsImperial);

@@ -98,12 +98,17 @@ Libs/Source/Workout/TargetGauge.cpp\
 Libs/Source/Workout/WorkoutLibrary.cpp\
 Libs/Source/Workout/ScheduleState.cpp\
 Libs/Source/Workout/StepLabel.cpp\
+Libs/Source/AppConfig/AppConfig.cpp\
 ../../Libs/Sources/ActivitySummarySerializer.cpp\
 ../../Libs/Sources/ActivityWriter.cpp\
 ../../Libs/Sources/RunAlerts.cpp\
 ../../Libs/Sources/Service.cpp\
 ../../Libs/Sources/SettingsSerializer.cpp\
 ../../Libs/Sources/WristTiltDetector.cpp\
+../../Libs/Sources/AppConfigFields.cpp\
+../../Libs/Sources/GradeEstimator.cpp\
+../../Libs/Sources/StrollerConfig.cpp\
+../../Libs/Sources/StrollerModel.cpp\
 ADDITIONAL_SOURCES :=
 # $$(SDK) is expanded by the sub-make, not here: MSYS (TouchGFX's Windows
 # shell) rewrites an exported value holding two C:/ paths as a Windows path

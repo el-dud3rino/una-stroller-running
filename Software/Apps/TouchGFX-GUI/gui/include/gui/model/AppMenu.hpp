@@ -121,8 +121,17 @@ struct Root {
 
     struct Settings {
         enum Id {
-            ID_ALERTS = 0, ID_RUN_ALERTS, ID_PHONE_NOTIF,
-            ID_COUNT, ID_DEFAULT = ID_ALERTS
+            ID_STROLLER = 0, ID_ALERTS, ID_RUN_ALERTS, ID_PHONE_NOTIF,
+            ID_COUNT, ID_DEFAULT = ID_STROLLER
+        };
+
+        // Stroller: on or off, the three weights (each opens the weight
+        // list), and the surface (cycled in place).
+        struct Stroller {
+            enum Id {
+                ID_ON = 0, ID_STROLLER, ID_CHILD, ID_EXTRA, ID_SURFACE,
+                ID_COUNT, ID_DEFAULT = ID_ON
+            };
         };
 
         // Run Alerts: Run/Walk, Pace and Heart Rate submenus, and the
@@ -186,6 +195,7 @@ struct Root {
 struct TrackView {
     enum Id { ID_WORKOUT_GAUGE = 0, ID_WORKOUT_STEP, ID_WORKOUT_NEXT,
               ID_INTERVALS, ID_TRACK1, ID_TRACK2, ID_TRACK3, ID_TRACK_PACE,
+              ID_STROLLER,
               ID_COUNT, ID_DEFAULT = ID_WORKOUT_GAUGE };
 
     // Lap shows only in a free run, End workout only while a structured
@@ -247,10 +257,11 @@ struct Nav : Position<Root> {
 
     // Settings node -- alerts picker and run alerts are children
     struct SettingsNav : Position<Root::Settings> {
-        Position<Root::Settings::Alerts> alerts;
-        RunAlertsNav                     runAlerts;
+        Position<Root::Settings::Alerts>   alerts;
+        RunAlertsNav                       runAlerts;
+        Position<Root::Settings::Stroller> stroller;
 
-        void resetChildren() { alerts.reset(); runAlerts.reset(); }
+        void resetChildren() { alerts.reset(); runAlerts.reset(); stroller.reset(); }
         void reset()         { Position<Root::Settings>::reset(); resetChildren(); }
     };
 

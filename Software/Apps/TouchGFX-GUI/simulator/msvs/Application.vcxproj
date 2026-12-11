@@ -82,6 +82,11 @@
     <ClCompile Include="..\..\..\..\Libs\Sources\Service.cpp"/>
     <ClCompile Include="..\..\..\..\Libs\Sources\SettingsSerializer.cpp"/>
     <ClCompile Include="..\..\..\..\Libs\Sources\WristTiltDetector.cpp"/>
+    <ClCompile Include="..\..\..\..\Libs\Sources\AppConfigFields.cpp"/>
+    <ClCompile Include="..\..\..\..\Libs\Sources\GradeEstimator.cpp"/>
+    <ClCompile Include="..\..\..\..\Libs\Sources\StrollerConfig.cpp"/>
+    <ClCompile Include="..\..\..\..\Libs\Sources\StrollerModel.cpp"/>
+    <ClCompile Include="$(SdkPath)\Libs\Source\AppConfig\AppConfig.cpp"/>
     <ClCompile Include="..\..\generated\gui_generated\src\common\FrontendApplicationBase.cpp"/>
     <ClCompile Include="..\..\gui\src\containers\PolyLine.cpp"/>
     <ClCompile Include="..\..\gui\src\model\Model.cpp"/>
@@ -237,6 +242,7 @@
     <ClCompile Include="..\..\generated\gui_generated\src\workouttoday_screen\WorkoutTodayViewBase.cpp"/>
     <ClCompile Include="..\..\gui\src\containers\WorkoutFaceGauge.cpp"/>
     <ClCompile Include="..\..\gui\src\containers\WorkoutFaceStep.cpp"/>
+    <ClCompile Include="..\..\gui\src\containers\StrollerFace.cpp"/>
     <ClCompile Include="..\..\gui\src\containers\WorkoutStepCard.cpp"/>
     <ClCompile Include="..\..\gui\src\common\WorkoutUi.cpp"/>
     <ClCompile Include="..\..\gui\src\containers\TrackFacePace.cpp"/>
@@ -265,6 +271,12 @@
     <ClCompile Include="..\..\gui\src\trackrunalert_screen\TrackRunAlertPresenter.cpp"/>
     <ClCompile Include="..\..\gui\src\trackrunalert_screen\TrackRunAlertView.cpp"/>
     <ClCompile Include="..\..\generated\gui_generated\src\trackrunalert_screen\TrackRunAlertViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\menustroller_screen\MenuStrollerPresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\menustroller_screen\MenuStrollerView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\menustroller_screen\MenuStrollerViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\menustrollerweight_screen\MenuStrollerWeightPresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\menustrollerweight_screen\MenuStrollerWeightView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\menustrollerweight_screen\MenuStrollerWeightViewBase.cpp"/>
   </ItemGroup>
   <ItemGroup>
     <None Include="$(ApplicationRoot)\assets\texts\texts.xml"/>
@@ -473,6 +485,11 @@
     <ClInclude Include="..\..\..\..\Libs\Header\Service.hpp"/>
     <ClInclude Include="..\..\..\..\Libs\Header\Settings.hpp"/>
     <ClInclude Include="..\..\..\..\Libs\Header\SettingsSerializer.hpp"/>
+    <ClInclude Include="..\..\..\..\Libs\Header\AppConfigFields.hpp"/>
+    <ClInclude Include="..\..\..\..\Libs\Header\GradeEstimator.hpp"/>
+    <ClInclude Include="..\..\..\..\Libs\Header\StrollerConfig.hpp"/>
+    <ClInclude Include="..\..\..\..\Libs\Header\StrollerModel.hpp"/>
+    <ClInclude Include="..\..\..\..\Libs\Header\StrollerSetup.hpp"/>
     <ClInclude Include="..\..\..\..\Libs\Header\Track.hpp"/>
     <ClInclude Include="..\..\..\..\Libs\Header\WristTiltDetector.hpp"/>
     <ClInclude Include="..\..\generated\simulator\include\simulator\video\DirectFrameBufferVideoController.hpp"/>
@@ -640,6 +657,7 @@
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\workouttoday_screen\WorkoutTodayViewBase.hpp"/>
     <ClInclude Include="..\..\gui\include\gui\containers\WorkoutFaceGauge.hpp"/>
     <ClInclude Include="..\..\gui\include\gui\containers\WorkoutFaceStep.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\containers\StrollerFace.hpp"/>
     <ClInclude Include="..\..\gui\include\gui\containers\WorkoutLabel.hpp"/>
     <ClInclude Include="..\..\gui\include\gui\containers\WorkoutStepCard.hpp"/>
     <ClInclude Include="..\..\gui\include\gui\common\WorkoutUi.hpp"/>
@@ -670,6 +688,12 @@
     <ClInclude Include="..\..\gui\include\gui\trackrunalert_screen\TrackRunAlertPresenter.hpp"/>
     <ClInclude Include="..\..\gui\include\gui\trackrunalert_screen\TrackRunAlertView.hpp"/>
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\trackrunalert_screen\TrackRunAlertViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\menustroller_screen\MenuStrollerPresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\menustroller_screen\MenuStrollerView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\menustroller_screen\MenuStrollerViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\menustrollerweight_screen\MenuStrollerWeightPresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\menustrollerweight_screen\MenuStrollerWeightView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\menustrollerweight_screen\MenuStrollerWeightViewBase.hpp"/>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="$(ApplicationRoot)\generated\simulator\touchgfx.rc"/>

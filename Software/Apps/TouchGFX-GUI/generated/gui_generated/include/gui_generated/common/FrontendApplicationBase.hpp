@@ -59,6 +59,12 @@ public:
     // MenuRunHrList
     void gotoMenuRunHrListScreenNoTransition();
 
+    // MenuStroller
+    void gotoMenuStrollerScreenNoTransition();
+
+    // MenuStrollerWeight
+    void gotoMenuStrollerWeightScreenNoTransition();
+
     // MenuRunAlertSaved
     void gotoMenuRunAlertSavedScreenNoTransition();
 
@@ -180,6 +186,12 @@ protected:
 
     // MenuRunHrList
     void gotoMenuRunHrListScreenNoTransitionImpl();
+
+    // MenuStroller
+    void gotoMenuStrollerScreenNoTransitionImpl();
+
+    // MenuStrollerWeight
+    void gotoMenuStrollerWeightScreenNoTransitionImpl();
 
     // MenuRunAlertSaved
     void gotoMenuRunAlertSavedScreenNoTransitionImpl();

@@ -2,3 +2,4 @@
 *.sh text eol=lf
 Dockerfile* text eol=lf
 Tests/sim/*.txt text eol=lf
+Tests/sim/*.csv text eol=lf
