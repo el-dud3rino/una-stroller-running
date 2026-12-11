@@ -151,7 +151,7 @@ void TrackView::setTrackData(const Track::Data& data)
     };
 
     mStroller.set(paceConv(data.soloPace), paceConv(data.pace), data.grade, data.hr,
-                  distConv(data.distance), mIsImperial, data.strollerOn);
+                  distConv(data.distance), data.totalTime, mIsImperial, data.strollerOn);
 
     trackFaceTotal.setPace(paceConv(data.pace));
     trackFaceTotal.setDistance(distConv(data.distance), mIsImperial);

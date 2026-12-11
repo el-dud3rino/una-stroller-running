@@ -14,17 +14,17 @@ run summary.
 The first face of every run:
 
 ```
-        SOLO /mi
+      ╭──────── ●       the arc fills through the current km or mile
+        ( MI 3 )
           8:53          the pace you would run on your own, on the flat
-   ─────────────────
-    Pace +4%  │  HR
-     9:30     │  152    your actual pace (and the grade it's on), heart rate
-   ─────────────────
-        3.42 mi         distance
+          solo
+    9:30 with stroller  the pace you are actually running
+    2.49 mi  24:30      distance and time
+    152 bpm  +4%        heart rate, and the grade the solo pace is worked out on
 ```
 
 The other faces (pace and distance, lap, averages, time and battery) follow, as in the Running
-app. With the stroller switched off, the top reads **GAP**: your pace adjusted for the hill
+app. With the stroller switched off, "solo" reads **hill adj.**: your pace adjusted for the hill
 only.
 
 ## Settings
@@ -109,6 +109,8 @@ The code is in `Software/Libs`: `StrollerModel` (the formula), `GradeEstimator` 
 - **Heart-rate calibration:** learning from a run without the stroller how heavy it really is
   for you.
 - **Solo pace in the FIT file and the run summary:** it is on the watch face only for now.
+- **Stroller steps:** a setting to count the steps the wrist misses while both hands are on
+  the bar. It will be calibrated against a second watch worn on the free arm.
 
 ## Layout
 
