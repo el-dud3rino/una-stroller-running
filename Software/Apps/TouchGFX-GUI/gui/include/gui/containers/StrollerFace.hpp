@@ -13,18 +13,18 @@
 /**
  * The run's first face, made for pushing a stroller:
  *
- *        ╭──── ●            the arc fills through the current km or mile
- *       (  KM 3  )
- *         5:30              the pace you would run on your own, on the flat,
- *         solo              for the same effort: big, to train by
- *    5:45 w/ stroller       the pace you are running
- *    2.49 km  14:30         distance and time
- *    151 bpm  flat          heart rate and the grade the solo pace is for
- *                           (orange uphill, green downhill)
+ *      ╭───┬──●──╮          the effort gauge: how much harder you are
+ *       +12% effort         working than your pace shows (orange), or
+ *          5:30             easier (green); the tick is zero
+ *          solo             the pace you would run on your own, on the flat,
+ *       5:45 actual         for the same effort: big, to train by
+ *     2.49 km  14:30        the pace you are running; distance and time
+ *     151 bpm  +6%          heart rate and the grade (orange up, green down)
  *
- * With the stroller off in the settings, "solo" reads "hill adj.": the
- * same, for the hill alone. Values are display-ready: paces in s/km or s/mi,
- * distance in km or mi (the view converts).
+ * The effort is actual pace / solo pace - 1, so it is the stroller and the
+ * hill together. With the stroller off in the settings, "solo" reads
+ * "hill adj." and the effort is the hill's alone. Values are display-ready:
+ * paces in s/km or s/mi, distance in km or mi (the view converts).
  */
 class StrollerFace : public touchgfx::Container
 {
@@ -37,17 +37,17 @@ public:
              std::time_t time, bool isImperial, bool strollerOn);
 
 private:
-    void setProgress(float fraction);
+    /// The gauge at @p effort (0.12 = 12 % harder); NaN hides the fill.
+    void setGauge(float effort);
 
     touchgfx::Circle          mTrack;
     touchgfx::Circle          mFill;
-    touchgfx::Circle          mDot;
-    touchgfx::PainterABGR2222 mTrackPainter, mFillPainter, mDotPainter, mPillPainter;
+    touchgfx::Circle          mZero;    ///< Tick at 0 %
+    touchgfx::Circle          mNeedle;  ///< Marker at the value
+    touchgfx::PainterABGR2222 mTrackPainter, mFillPainter, mZeroPainter, mNeedlePainter;
 
-    touchgfx::Circle mPillLeft, mPillRight;
-    touchgfx::Box    mPillMiddle;
-    WorkoutLabel<8>  mPill;
-
+    WorkoutLabel<8>  mEffort;
+    WorkoutLabel<8>  mEffortCaption;
     WorkoutLabel<8>  mSolo;
     WorkoutLabel<12> mSoloCaption;
     WorkoutLabel<8>  mPace;

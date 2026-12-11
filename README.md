@@ -19,18 +19,21 @@ run summary.
 The first face of every run:
 
 ```
-      ╭──────── ●       the arc fills through the current km or mile
-        ( MI 3 )
-          8:53          the pace you would run on your own, on the flat
+     ╭────┬───●───╮     the effort gauge: how much harder you're working than
+       +40% effort      your pace shows (orange), or easier (green); the tick is 0
+          3:58          the pace you would run on your own, on the flat
           solo
-    9:30 w/ stroller    the pace you are actually running
-    2.49 mi  24:30      distance and time
-    152 bpm  +4%        heart rate, and the grade: orange uphill, green downhill
+       5:35 actual      the pace you are actually running
+     0.28 km  1:36      distance and time
+     150 bpm  +6%       heart rate, and the grade: orange uphill, green downhill
 ```
+
+The effort is the stroller and the hill together: +7 % on the flat with a stroller, +40 % up a
+6 % climb.
 
 The other faces (pace and distance, lap, averages, time and battery) follow, as in the Running
 app. With the stroller switched off, "solo" reads **hill adj.**: your pace adjusted for the hill
-only.
+only, and the effort is the hill's alone.
 
 ## Settings
 
