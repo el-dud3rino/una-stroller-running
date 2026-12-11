@@ -103,6 +103,16 @@ The Strava curve is from [specialsauce](https://github.com/aaron-schroeder/speci
 The code is in `Software/Libs`: `StrollerModel` (the formula), `GradeEstimator` (the slope),
 `StrollerConfig` and `StrollerSetup` (the settings). Each has unit tests in `Tests/`.
 
+### Personal calibration (version 2, planned)
+
+The solo pace will learn from you: your heart rate against your pace on solo runs, and how much
+harder your own stroller really is to push on stroller runs. **Only runs recorded in Stroller Run
+count.** A UNA app can read only its own files, so runs from the watch's Running app, Garmin or
+anywhere else can't be used. Record solo runs in Stroller Run with the stroller switched off
+(Settings › Stroller), and stroller runs with it on. The data stays on the watch.
+
+Until there is enough of both, the solo pace uses the model below.
+
 ### Not yet
 
 - **Wind:** the UNA Watch has no weather feed. It would need a phone helper.
