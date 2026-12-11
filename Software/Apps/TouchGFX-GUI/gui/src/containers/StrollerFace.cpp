@@ -29,6 +29,7 @@ constexpr int16_t kPaceY        = 157;
 constexpr int16_t kDistanceY    = 182;
 constexpr int16_t kHrY          = 203;
 constexpr int16_t kPaceGap      = 6;   ///< Between "5:45" and "w/ stroller"
+constexpr int16_t kGradeGap     = 9;   ///< Between "151 bpm" and "+6%"
 
 constexpr float kPi = 3.14159265f;
 
@@ -125,9 +126,10 @@ StrollerFace::StrollerFace()
     mDistanceTime.setAnchor(120, kDistanceY);
     add(mDistanceTime);
 
-    mHrGrade.init(T_TMP_REGULAR_18_L, SDK::GUI::Color::WHITE);
-    mHrGrade.setAnchor(120, kHrY);
-    add(mHrGrade);
+    mHr.init(T_TMP_REGULAR_18_L, SDK::GUI::Color::WHITE);
+    mGrade.init(T_TMP_REGULAR_18_L, SDK::GUI::Color::WHITE);
+    add(mHr);
+    add(mGrade);
 
     set(0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0, false, true);
 }
@@ -212,18 +214,29 @@ void StrollerFace::set(float soloPace, float pace, float grade, float hr, float 
     }
     mDistanceTime.setText(text);
 
-    // "151 bpm  flat", "163 bpm  +6%"
-    n = hr >= 1.0f ? std::snprintf(text, sizeof(text), "%u bpm", static_cast<unsigned>(hr + 0.5f))
-                   : std::snprintf(text, sizeof(text), "--- bpm");
-    const int pct = static_cast<int>(std::lround(grade * 100.0f));
-    if (n > 0 && static_cast<size_t>(n) < sizeof(text)) {
-        if (pct == 0) {
-            std::snprintf(text + n, sizeof(text) - n, "  flat");
-        } else {
-            // The sign by hand: "%+d" is not in every small C library.
-            std::snprintf(text + n, sizeof(text) - n, "  %c%d%%", pct > 0 ? '+' : '-',
-                          pct > 0 ? pct : -pct);
-        }
+    // "151 bpm  flat", "163 bpm  +6%": the grade orange uphill, green
+    // downhill, centred with the heart rate as one line.
+    if (hr >= 1.0f) {
+        std::snprintf(text, sizeof(text), "%u bpm", static_cast<unsigned>(hr + 0.5f));
+    } else {
+        std::snprintf(text, sizeof(text), "--- bpm");
     }
-    mHrGrade.setText(text);
+    mHr.setText(text);
+
+    const int pct = static_cast<int>(std::lround(grade * 100.0f));
+    if (pct == 0) {
+        std::snprintf(text, sizeof(text), "flat");
+        mGrade.setColor(SDK::GUI::Color::WHITE);
+    } else {
+        // The sign by hand: "%+d" is not in every small C library.
+        std::snprintf(text, sizeof(text), "%c%d%%", pct > 0 ? '+' : '-', pct > 0 ? pct : -pct);
+        mGrade.setColor(pct > 0 ? SDK::GUI::Color::YELLOW_DARK : SDK::GUI::Color::GREEN);
+    }
+    mGrade.setText(text);
+
+    const int16_t hw    = mHr.getWidth();
+    const int16_t gw    = mGrade.getWidth();
+    const int16_t start = static_cast<int16_t>(120 - (hw + kGradeGap + gw) / 2);
+    mHr.setAnchor(static_cast<int16_t>(start + hw / 2), kHrY);
+    mGrade.setAnchor(static_cast<int16_t>(start + hw + kGradeGap + gw / 2), kHrY);
 }

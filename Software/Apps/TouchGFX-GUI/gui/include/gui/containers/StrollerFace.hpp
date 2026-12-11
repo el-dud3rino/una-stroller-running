@@ -20,6 +20,7 @@
  *    5:45 w/ stroller       the pace you are running
  *    2.49 km  14:30         distance and time
  *    151 bpm  flat          heart rate and the grade the solo pace is for
+ *                           (orange uphill, green downhill)
  *
  * With the stroller off in the settings, "solo" reads "hill adj.": the
  * same, for the hill alone. Values are display-ready: paces in s/km or s/mi,
@@ -52,7 +53,8 @@ private:
     WorkoutLabel<8>  mPace;
     WorkoutLabel<16> mPaceCaption;
     WorkoutLabel<24> mDistanceTime;
-    WorkoutLabel<24> mHrGrade;
+    WorkoutLabel<12> mHr;
+    WorkoutLabel<8>  mGrade;   ///< Orange uphill, green downhill, white flat
 };
 
 #endif // STROLLER_FACE_HPP

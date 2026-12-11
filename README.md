@@ -20,7 +20,7 @@ The first face of every run:
           solo
     9:30 w/ stroller    the pace you are actually running
     2.49 mi  24:30      distance and time
-    152 bpm  +4%        heart rate, and the grade the solo pace is worked out on
+    152 bpm  +4%        heart rate, and the grade: orange uphill, green downhill
 ```
 
 The other faces (pace and distance, lap, averages, time and battery) follow, as in the Running
