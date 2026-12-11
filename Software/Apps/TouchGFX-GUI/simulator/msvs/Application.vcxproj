@@ -86,6 +86,7 @@
     <ClCompile Include="..\..\..\..\Libs\Sources\GradeEstimator.cpp"/>
     <ClCompile Include="..\..\..\..\Libs\Sources\StrollerConfig.cpp"/>
     <ClCompile Include="..\..\..\..\Libs\Sources\StrollerModel.cpp"/>
+    <ClCompile Include="..\..\..\..\Libs\Sources\EffortRecorder.cpp"/>
     <ClCompile Include="$(SdkPath)\Libs\Source\AppConfig\AppConfig.cpp"/>
     <ClCompile Include="..\..\generated\gui_generated\src\common\FrontendApplicationBase.cpp"/>
     <ClCompile Include="..\..\gui\src\containers\PolyLine.cpp"/>
@@ -489,6 +490,7 @@
     <ClInclude Include="..\..\..\..\Libs\Header\GradeEstimator.hpp"/>
     <ClInclude Include="..\..\..\..\Libs\Header\StrollerConfig.hpp"/>
     <ClInclude Include="..\..\..\..\Libs\Header\StrollerModel.hpp"/>
+    <ClInclude Include="..\..\..\..\Libs\Header\EffortRecorder.hpp"/>
     <ClInclude Include="..\..\..\..\Libs\Header\StrollerSetup.hpp"/>
     <ClInclude Include="..\..\..\..\Libs\Header\Track.hpp"/>
     <ClInclude Include="..\..\..\..\Libs\Header\WristTiltDetector.hpp"/>

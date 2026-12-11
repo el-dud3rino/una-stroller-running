@@ -35,6 +35,7 @@
 #include "GradeEstimator.hpp"
 #include "StrollerConfig.hpp"
 #include "StrollerModel.hpp"
+#include "EffortRecorder.hpp"
 
 class Service : public WristTiltDetector::IListener
 {
@@ -113,6 +114,23 @@ private:
     /// The solo pace and grade into mTrackData, once a tick.
     void processStroller(float minSpeed);
 
+    // -- Personal calibration, phase 1: recorded, not yet applied -------------
+
+    static constexpr const char* skCalibRunsPath      = "Calibration/runs.csv";
+    static constexpr const char* skCalibStretchesPath = "Calibration/stretches.csv";
+    /// An ambient reading older than this is not used.
+    static constexpr uint32_t    skTempFreshMs        = 60000;
+
+    Stroller::EffortRecorder mEffort;               ///< About 5 KB: the Service is statically allocated.
+    float                    mAmbientC    = 0.0f;
+    bool                     mAmbientSeen = false;
+    uint32_t                 mAmbientMs   = 0;      ///< When it arrived (getTimeMs())
+
+    /// One active second into mEffort.
+    void recordEffort();
+    /// The finished run's stretches and effort, to the calibration files.
+    void saveEffort(std::time_t startUtc);
+
     // -- Sensors --------------------------------------------------------------
 
     SDK::Sensor::Connection mSensorGpsLocation;
@@ -126,6 +144,7 @@ private:
     SDK::Sensor::Connection mSensorFusion;
     SDK::Sensor::Connection mSensorRunningCadence;
     SDK::Sensor::Connection mSensorGrade;
+    SDK::Sensor::Connection mSensorTemp;
     bool                    mIsSensorsConnected = false;
 
     struct {

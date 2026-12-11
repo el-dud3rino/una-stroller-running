@@ -29,6 +29,7 @@
 #include "SDK/SensorLayer/DataParsers/SensorDataParserFusionRaw.hpp"
 #include "SDK/SensorLayer/DataParsers/SensorDataParserRunningCadence.hpp"
 #include "SDK/SensorLayer/DataParsers/SensorDataParserGrade.hpp"
+#include "SDK/SensorLayer/DataParsers/SensorDataParserTemperature.hpp"
 
 #include "SDK/Calibration/StrideMath.hpp"
 #include "SDK/Workout/StepLabel.hpp"
@@ -79,6 +80,7 @@ Service::Service(SDK::Kernel &kernel)
         , mSensorFusion(SDK::Sensor::Type::FUSION_RAW, 1000.0f / skFusionSampleRateHz, 100)
         , mSensorRunningCadence(SDK::Sensor::Type::RUNNING_CADENCE, skSamplePeriod, skSampleLatency)
         , mSensorGrade(SDK::Sensor::Type::GRADE, skSamplePeriod, skSampleLatency)
+        , mSensorTemp(SDK::Sensor::Type::AMBIENT_TEMPERATURE, 0, 0)
         , mTimeTracker(kernel.sys)
         , mAltitudeFilter(0.8f)
         , mAltitudeCounter()
@@ -320,6 +322,7 @@ void Service::connectSensors()
     if (!mSensorFusion.isConnected())         { mSensorFusion.connect(); }
     if (!mSensorRunningCadence.isConnected()) { mSensorRunningCadence.connect(); }
     if (!mSensorGrade.isConnected())          { mSensorGrade.connect(); }
+    if (!mSensorTemp.isConnected())           { mSensorTemp.connect(); }
 
     mIsSensorsConnected = true;
 }
@@ -330,6 +333,7 @@ void Service::disconnect()
         LOG_DEBUG("Disconnect from sensors...\n");
 
         mSensorGrade.disconnect();
+        mSensorTemp.disconnect();
         mSensorFusion.disconnect();
         mSensorRunningCadence.disconnect();
         mSensorHr.disconnect();
@@ -422,6 +426,13 @@ void Service::handleSensorsData(uint16_t handle, SDK::Sensor::DataBatch& data)
             LOG_DEBUG("HR %.1f trust %.1f src %u (opt %u ext %u)\n",
                       parser.getBpm(), parser.getTrustLevel(), mHrSource,
                       mHrOpticalBpm, mHrExternalBpm);
+        }
+    } else if (mSensorTemp.matchesDriver(handle)) {
+        SDK::SensorDataParser::Temperature parser(data[0]);
+        if (parser.isDataValid()) {
+            mAmbientC    = parser.getTemperature();
+            mAmbientSeen = true;
+            mAmbientMs   = mKernel.sys.getTimeMs();
         }
     } else if (mSensorBatteryLevel.matchesDriver(handle)) {
         SDK::SensorDataParser::BatteryLevel parser(data[0]);
@@ -861,6 +872,9 @@ void Service::startTrack(std::time_t utc)
     mAltitudeFilter.reset();
     mAltitudeCounter.reset();
     mGradeEstimator.reset();
+    static_assert(CustomMessage::kHrThresholdsCount == Stroller::EffortRecorder::kZoneThresholds,
+                  "the recorder takes the watch's HR thresholds as they are");
+    mEffort.start(mHrThresholds);
     mSoloDistance    = 0.0f;
     mLapSoloDistance = 0.0f;
     mLastDistance    = 0.0f;
@@ -993,6 +1007,40 @@ void Service::processStroller(float minSpeed)
     mTrackData.lapSoloPace = getPace(speedFromTotals(mLapSoloDistance, mTrackData.lapTime), minSpeed);
 }
 
+void Service::recordEffort()
+{
+    Stroller::EffortRecorder::Sample s;
+    s.speed     = mTrackData.speed;
+    s.grade     = mTrackData.grade;
+    s.hrValid   = hasFreshTrustedHr();
+    s.hr        = s.hrValid ? mHrCounter.getCurrent() : 0.0f;
+    s.tempValid = mAmbientSeen
+        && SDK::Timer::elapsed(mKernel.sys.getTimeMs(), mAmbientMs) < skTempFreshMs;
+    s.tempC     = s.tempValid ? mAmbientC : 0.0f;
+    mEffort.tick(s);
+}
+
+void Service::saveEffort(std::time_t startUtc)
+{
+    Stroller::EffortRecorder::RunInfo run;
+    run.startUtc   = startUtc;
+    run.strollerOn = mSettings.stroller.enabled;
+    run.pushedKg   = mSettings.stroller.pushedKg();
+    run.surface    = mSettings.stroller.surface;
+    run.runnerKg   = mRunnerKg;
+    run.activeSec  = static_cast<uint32_t>(mTimeCounter.getValueActive());
+    run.distanceM  = mDistanceCounter.getValueActive();
+    run.appVersion = SDK::ParseVersion(BUILD_VERSION).u32;
+
+    if (mEffort.save(mKernel, skCalibRunsPath, skCalibStretchesPath, run)) {
+        LOG_INFO("Calibration: %s effort, %u stretches saved\n",
+                 Stroller::EffortRecorder::effortName(mEffort.effort()),
+                 static_cast<unsigned>(mEffort.stretchCount()));
+    } else {
+        LOG_ERROR("Calibration: can't save the run\n");
+    }
+}
+
 void Service::processTrack()
 {
     LOG_DEBUG("Time: %u / %u\n", static_cast<uint32_t>(mTimeCounter.getValueActive()), static_cast<uint32_t>(mTimeCounter.getValueTotal()));
@@ -1078,6 +1126,9 @@ void Service::processTrack()
 
     // Stroller
     processStroller(kMinSpeed);
+    if (mTrackState == Track::State::ACTIVE) {
+        recordEffort();
+    }
 
     // Intervals state machine - only while actively running (not paused)
     if (mIntervalsMode && mTrackState == Track::State::ACTIVE) {
@@ -1352,6 +1403,7 @@ void Service::stopTrack(bool discard)
 
         if (mActivityWriter.stop(fitTrack)) {
             notifyNewActivity();
+            saveEffort(fitTrack.timeStart);
             // A scheduled workout counts as done only once its activity is
             // saved, and only if completion was reached. started() again
             // first: if the record could not be saved when the run began,
@@ -1410,6 +1462,7 @@ void Service::pauseTrack(bool pause)
         mActivityWriter.pause(mTimeCounter.getCurrent());
 
         mCalibrator.pause();   // stop ingesting, reset steady-state counter
+        mEffort.pause();
 
         mTrackState = Track::State::PAUSED;
         LOG_INFO("Track paused. UTC: %u\n", static_cast<uint32_t>(mTimeCounter.getCurrent()));

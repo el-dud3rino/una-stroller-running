@@ -5,6 +5,11 @@ Pushing a stroller up a hill is hard work, and your pace doesn't show it. Stroll
 big on the screen, the pace you would run **on your own, on the flat, for the same effort**.
 Your actual pace sits below it, so 5:30 in your training plan means 5:30 again, stroller or not.
 
+The idea and the run screen's layout are inspired by
+[Pramline](https://apps.garmin.com/en-US/apps/b797fe44-977b-4d36-bb6f-c1af3734d255), a Garmin
+Connect IQ app by ThijsGer. No code from Pramline is used: the screen was drawn from scratch to
+match its look, and the maths comes from the published sources under *How the solo pace is worked out*.
+
 It is built on the UNA SDK's Running example. Everything that app does still works: recording
 the run to a FIT file, laps, intervals, structured workouts, pace and heart-rate alerts, and the
 run summary.
@@ -103,7 +108,7 @@ The Strava curve is from [specialsauce](https://github.com/aaron-schroeder/speci
 The code is in `Software/Libs`: `StrollerModel` (the formula), `GradeEstimator` (the slope),
 `StrollerConfig` and `StrollerSetup` (the settings). Each has unit tests in `Tests/`.
 
-### Personal calibration (version 2, planned)
+### Personal calibration (version 2, in progress)
 
 The solo pace will learn from you: your heart rate against your pace on solo runs, and how much
 harder your own stroller really is to push on stroller runs. **Only runs recorded in Stroller Run
@@ -113,11 +118,30 @@ anywhere else can't be used. Record solo runs in Stroller Run with the stroller 
 
 Until there is enough of both, the solo pace uses the model below.
 
+**Phase 1 (now): recording only.** Nothing on the watch face changes. Each saved run adds to two
+files in the app's `Calibration/` folder:
+
+- `runs.csv`, one line per run: stroller on/off, weight pushed, surface, your weight, time,
+  distance, the run's **effort**, seconds in each heart-rate zone, and mean temperature.
+- `stretches.csv`: steady one-minute stretches, each with speed, grade, heart rate and
+  temperature. A stretch counts after the first 8 minutes, at a steady pace (within ±6 %),
+  running (faster than 17:53 /mi), on grades within ±8 %, with a trusted heart rate for at least
+  48 of its 60 seconds. The heart rate is taken 30 s later than the pace, since it lags.
+
+The **effort** is `high` when at least half the run's time with a heart rate is in zone 4 or
+above, from the zones set on the watch, and `normal` otherwise. Hard efforts, like a run club, a
+race or a tempo run, read higher for the same pace, so the two are calibrated apart. Temperature
+comes from the watch's ambient sensor. Above about 28 °C at the wrist, heart rate climbs about
+1.4 bpm per °C at the same pace, so phase 2 has to take it into account.
+
+**Planned:** phase 2 fits and shows your numbers, and phase 3 uses them. Personal numbers replace
+the model's after **5 solo runs (10 mi)** and **8 stroller runs** per surface. Until then the
+model is used.
+
 ### Not yet
 
 - **Wind:** the UNA Watch has no weather feed. It would need a phone helper.
-- **Heart-rate calibration:** learning from a run without the stroller how heavy it really is
-  for you.
+- **Heart-rate calibration, phases 2 and 3:** fitting and using what phase 1 records (above).
 - **Solo pace in the FIT file and the run summary:** it is on the watch face only for now.
 - **Stroller steps:** a setting to count the steps the wrist misses while both hands are on
   the bar. It will be calibrated against a second watch worn on the free arm.

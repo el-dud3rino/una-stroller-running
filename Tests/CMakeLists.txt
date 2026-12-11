@@ -48,12 +48,14 @@ add_executable(app-tests
     GradeEstimator_test.cpp
     StrollerConfig_test.cpp
     StrollerSettings_test.cpp
+    EffortRecorder_test.cpp
     # App code under test
     "${APP_LIBS}/Sources/StrollerModel.cpp"
     "${APP_LIBS}/Sources/GradeEstimator.cpp"
     "${APP_LIBS}/Sources/StrollerConfig.cpp"
     "${APP_LIBS}/Sources/AppConfigFields.cpp"
     "${APP_LIBS}/Sources/SettingsSerializer.cpp"
+    "${APP_LIBS}/Sources/EffortRecorder.cpp"
     # SDK code it uses
     "${UNA_SDK}/Libs/Source/AppConfig/AppConfig.cpp"
 )

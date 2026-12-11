@@ -109,6 +109,7 @@ Libs/Source/AppConfig/AppConfig.cpp\
 ../../Libs/Sources/GradeEstimator.cpp\
 ../../Libs/Sources/StrollerConfig.cpp\
 ../../Libs/Sources/StrollerModel.cpp\
+../../Libs/Sources/EffortRecorder.cpp\
 ADDITIONAL_SOURCES :=
 # $$(SDK) is expanded by the sub-make, not here: MSYS (TouchGFX's Windows
 # shell) rewrites an exported value holding two C:/ paths as a Windows path
