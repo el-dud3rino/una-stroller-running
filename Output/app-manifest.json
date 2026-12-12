@@ -12,7 +12,7 @@
     "GPS"
   ],
   "description": "Running with a stroller: shows the pace you would run on your own, on the flat, for the same effort, big, with your actual pace, heart rate and distance. Counts the hill, the surface and the weight you push.",
-  "id": "75EDE03F42CCCEB0",
+  "id": "FF5BC81D60F96986",
   "configFile": "app_config.json",
   "configFields": [
     {
