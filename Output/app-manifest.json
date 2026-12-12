@@ -13,6 +13,15 @@
   ],
   "description": "Running with a stroller: shows the pace you would run on your own, on the flat, for the same effort, big, with your actual pace, heart rate and distance. Counts the hill, the surface and the weight you push.",
   "id": "FF5BC81D60F96986",
+  "supportsLaps": true,
+  "supportsDistance": true,
+  "supportsTrack": true,
+  "supportsHeartbeat": true,
+  "supportsElevation": true,
+  "supportsStep": true,
+  "supportsSpeed": "pace",
+  "customMeasures": [],
+  "stravaExport": true,
   "configFile": "app_config.json",
   "configFields": [
     {
